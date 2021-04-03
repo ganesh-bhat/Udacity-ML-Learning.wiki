@@ -16,3 +16,30 @@ words_train = [review_to_words(review) for review in tqdm(data_train)]
 print("Processing test words.")
 words_test = [review_to_words(review) for review in tqdm(data_test)]
 ```
+Reference : [Progress bar in python](https://datatofish.com/progress-bar-python/)
+
+## Generators
+They are simple methods, that instead of using return inside for-loop, uses yield 
+It allows you to call next on the returned generator, so that the next value can be seen, instead of iteratoring it fully.
+( its a mechanism to lazy loop a given set of values - similar to iterator )
+
+It kind of pauses your for-loop
+
+```python
+def get_sample(in_X, in_XV, in_Y):
+    for idx, smp in enumerate(in_X):
+        res = round(float(xgb_predictor.predict(in_XV[idx])))
+        if res != in_Y[idx]:
+            yield smp, in_Y[idx]
+```
+
+now you can call next as many times as you want to get the next value
+
+```python
+#run and get the generator
+gn = get_sample(new_X, new_XV, new_Y)
+
+#keep calling next to get next set of values. 
+print(next(gn))
+
+```
