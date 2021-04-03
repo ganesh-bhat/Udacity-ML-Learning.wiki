@@ -41,5 +41,5 @@ gn = get_sample(new_X, new_XV, new_Y)
 
 #keep calling next to get next set of values. 
 print(next(gn))
-
 ```
+Reference: [https://wiki.python.org/moin/Generators](wiki on generators)
