@@ -18,7 +18,7 @@ words_test = [review_to_words(review) for review in tqdm(data_test)]
 ```
 Reference : [Progress bar in python](https://datatofish.com/progress-bar-python/)
 
-## Generators
+## Python Generators
 They are simple methods, that instead of using return inside for-loop, uses yield 
 It allows you to call next on the returned generator, so that the next value can be seen, instead of iteratoring it fully.
 ( its a mechanism to lazy loop a given set of values - similar to iterator )
@@ -43,3 +43,8 @@ gn = get_sample(new_X, new_XV, new_Y)
 print(next(gn))
 ```
 Reference: [https://wiki.python.org/moin/Generators](wiki on generators)
+
+#Pandas
+
+pd.dropna(axis=0) 
+axis referred here for rows, this is going to drop any rows that has NaN
