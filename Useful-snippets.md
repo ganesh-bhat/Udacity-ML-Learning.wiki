@@ -47,4 +47,4 @@ Reference: [https://wiki.python.org/moin/Generators](wiki on generators)
 #Pandas
 
 pd.dropna(axis=0) 
-axis referred here for rows, this is going to drop any rows that has NaN
+axis referred here for rows, this is going to drop any rows that has any incomplete data.
