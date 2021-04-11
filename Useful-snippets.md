@@ -44,7 +44,13 @@ print(next(gn))
 ```
 Reference: [https://wiki.python.org/moin/Generators](wiki on generators)
 
-#Pandas
-pd.dropna(axis=0) 
-axis referred here for rows, this is going to drop any rows that has any incomplete data.
+# Pandas
+`pd.dropna(axis=0)`
+* axis referred here for rows, this is going to drop any rows that has any incomplete data.
 [Reference](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.dropna.html)
+
+# Standardization vs Normalization
+* Normalization typically means rescales the values into a range of [0,1]. 
+* Standardization typically means rescales data to have a mean of 0 and a standard deviation of 1 (unit variance)
+
+[Referece and tutorial](https://towardsdatascience.com/normalization-vs-standardization-quantitative-analysis-a91e8a79cebf)
