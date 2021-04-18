@@ -54,3 +54,64 @@ Reference: [https://wiki.python.org/moin/Generators](wiki on generators)
 * Standardization typically means rescales data to have a mean of 0 and a standard deviation of 1 (unit variance)
 
 [Referece and tutorial](https://towardsdatascience.com/normalization-vs-standardization-quantitative-analysis-a91e8a79cebf)
+
+# upload data to Sagemaker s3
+
+1. Convert data to csv
+```python
+# import json for formatting data
+import json
+import os # and os for saving
+
+def write_json_dataset(time_series, filename): 
+    with open(filename, 'wb') as f:
+        # for each of our times series, there is one JSON line
+        for ts in time_series:
+            json_line = json.dumps(series_to_json_obj(ts)) + '\n'
+            json_line = json_line.encode('utf-8')
+            f.write(json_line)
+    print(filename + ' saved.')
+```
+1. save file locally in notebook
+
+```python
+#write files
+
+# directories to save train/test data
+train_key = os.path.join(data_dir, 'train.json')
+test_key = os.path.join(data_dir, 'test.json')
+
+# write train/test JSON files
+write_json_dataset(time_series_training, train_key)        
+write_json_dataset(time_series, test_key)
+```
+
+1. Upload to s3
+```
+import boto3
+import sagemaker
+
+sagemaker_session = sagemaker.Session()
+bucket = sagemaker_session.default_bucket()
+
+# use the name of the file created before and its path to upload here
+prefix = 'timeseries'
+train_path = sagemaker_session.upload_data(path='json_energy_data/train.json', bucket=bucket, key_prefix=prefix)
+test_path =  sagemaker_session.upload_data(path='json_energy_data/test.json', bucket=bucket, key_prefix=prefix)
+
+# check locations and see if we have uploaded
+print('Training data is stored in: '+ train_path)
+print('Test data is stored in: '+ test_path)
+
+```
+1. optionally enumerate all files in s3
+
+```python
+obj_list=s3_client.list_objects(Bucket=bucket_name)
+# print object(s)in S3 bucket
+files=[]
+for contents in obj_list['Contents']:
+    files.append(contents['Key'])
+    
+print(files)
+```
