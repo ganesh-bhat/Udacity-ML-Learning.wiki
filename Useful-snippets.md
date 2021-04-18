@@ -87,7 +87,7 @@ write_json_dataset(time_series, test_key)
 ```
 
 3. Upload to s3
-```
+```python
 import boto3
 import sagemaker
 
