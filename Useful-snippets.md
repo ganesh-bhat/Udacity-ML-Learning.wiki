@@ -132,3 +132,34 @@ pca_SM = PCA(role=role,
              num_components=N_COMPONENTS, 
              sagemaker_session=session)
 ```
+
+
+# Generic estimator creation when out of the box is not available
+1. Get the image
+```
+from sagemaker.amazon.amazon_estimator import get_image_uri
+
+image_name = get_image_uri(boto3.Session().region_name, # get the region
+                           'forecasting-deepar') # specify image
+```
+
+2. Create estimator
+```
+from sagemaker.estimator import Estimator
+
+
+# define location to store model artifacts
+prefix = 'timeseries-out'
+
+output_path='s3://{}/{}/output'.format(bucket, prefix)
+print('Resulting artefact will be in: {}'.format(output_path))
+
+# instantiate a DeepAR estimator
+estimator = Estimator(
+             sagemaker_session = sagemaker_session,
+             image_uri = image_name,
+             role=role,
+             train_instance_count=1,
+             train_instance_type='ml.c4.xlarge',
+             output_path=output_path)
+```
