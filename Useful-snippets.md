@@ -57,7 +57,7 @@ Reference: [https://wiki.python.org/moin/Generators](wiki on generators)
 
 # upload data to Sagemaker s3
 
-1. Convert data to csv
+1.Convert data to csv
 ```python
 # import json for formatting data
 import json
@@ -72,7 +72,7 @@ def write_json_dataset(time_series, filename):
             f.write(json_line)
     print(filename + ' saved.')
 ```
-1. save file locally in notebook
+2. save file locally in notebook
 
 ```python
 #write files
@@ -86,7 +86,7 @@ write_json_dataset(time_series_training, train_key)
 write_json_dataset(time_series, test_key)
 ```
 
-1. Upload to s3
+3. Upload to s3
 ```
 import boto3
 import sagemaker
@@ -104,7 +104,7 @@ print('Training data is stored in: '+ train_path)
 print('Test data is stored in: '+ test_path)
 
 ```
-1. optionally enumerate all files in s3
+4.optionally enumerate all files in s3 or you can read from file that exists
 
 ```python
 obj_list=s3_client.list_objects(Bucket=bucket_name)
