@@ -115,3 +115,20 @@ for contents in obj_list['Contents']:
     
 print(files)
 ```
+
+# Typical estimator creation
+```
+# define a PCA model
+from sagemaker import PCA
+
+# this is current features - 1
+# you'll select only a portion of these to use, later
+N_COMPONENTS=33
+
+pca_SM = PCA(role=role,
+             train_instance_count=1,
+             train_instance_type='ml.c4.xlarge',
+             output_path=output_path, # specified, above
+             num_components=N_COMPONENTS, 
+             sagemaker_session=session)
+```
